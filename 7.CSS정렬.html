@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head> 
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <style>
+           *{
+                /* 모든 요소를 border-box
+                -> width, height에 padding/border까지 포함해서 계산
+                */
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                cursor : default;
+           }
+            body{
+            background: #f5f5f5;
+            font-family: "noto Sans KR", sans-serif;
+            font-weight: 500; /*글씨 굵기*/
+            padding-top: 60px;
+            height: 3000px; /*스크롤 테스트를 위해 높이 지정*/
+            }
+
+            ul, ol{
+                list-style: none; /*li의 기본 스타일 제거*/
+            }
+
+            /*네비게이션 바 : flex*/
+            .navbar{
+                position: fixed;
+                top: 0; left: 0;
+                width: 100%;
+                height: 50px;
+
+                background: #333;
+                color: white;
+                padding : 0 24px;
+                display: flex;
+                /*justify-content: center; /*모든 요소 가운데 정렬*/
+                /*justify-content: flex-srart; /*모든 요소를 앞쪽에 정렬*/
+                justify-content: space-between; /*각 요소를 양쪽 끝에*/
+            }
+            /*display를 flex정렬로해서 가로배치*/
+            .menu{
+                display: flex;
+                /*flex-direction: column; */
+                flex-direction: row; /*세로배치에서 가로배치로 변경(정렬의 방향)*/
+
+                /*justify-content: 메인축 기준정렬*/
+                /*align-items: 교차축 기준 정렬; */
+                gap: 20px;
+            }
+
+            .menu > li{
+                display: flex;
+                align-items: center; /* 
+                justify-content: center;
+                cursor: pointer;*/
+            }
+            /*hover : 해당 선택자에 마우스가 올라갔을 때 */
+            .menu > li:hover{
+                scale: calc(0.98); /*배율*/
+                opacity: 0.9; /*불투명도*/
+            }
+
+            .flex-center{
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            /*카드목록 : flex배치
+              flex-wrap: wrap->공간이 부족하면 다음줄로 가라.
+            */
+
+            .cards{
+                display:flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 20px;
+                padding: 30px;
+
+            }
+
+            .card{
+                width : 250px;
+                padding : 20px;
+                background : white;
+                border : 1px solid #777;
+                border-radius: 12px;
+                /*box-shadow: x축 y축 흐림정도 색상; */
+                box-shadow: 0 2px 4px rgb(207, 205, 205);
+                /*transition: 변화속성 몇 초간 어떤느낌으로; */
+                transition: all 0.3s ease;
+            }
+
+            .card:hover{
+                transform : translateY(-5px);
+                cursor: pointer;
+                box-shadow: 0 8px 16px rgb(120, 119, 119);
+               
+            }
+
+            /* 반응형 @media는 기기의 화면 크기 */
+            /*화면의 넓이가 768px일때까지는*/
+            @media (max-width: 768px){
+                .cards{
+                    flex-direction: column; /*가로->세로*/
+                    align-items: center;
+                }
+            }
+
+        </style>
+</head>
+<body>
+    <!-- 네비게이션 바 생성-->
+     <nav class="navbar">
+        <div class="logo flex-center">MyLogo</div>
+        <ul class="menu">
+            <li>홈</li>
+            <li>소개</li>
+            <li>서비스</li>
+            <li>문의</li>
+        </ul>
+     </nav>
+
+     <div class="cards">
+        <div class="card">
+           <h3>카드 1</h3>
+           <p>마우스 올리면 카드 떠오르고 그림자 진행지기.</p>
+     </div>
+      <div class="card">
+           <h3>카드 2</h3>
+           <p>flex + gap으로 나란히 배치해보기</p>
+     </div>
+      <div class="card">
+           <h3>카드 3</h3>
+           <p>창 너비를 768px이하로 줄이면 세로로 정렬변경.</p>
+     </div>
+</body>
+</html>
